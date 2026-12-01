@@ -78,7 +78,6 @@ export default function App() {
         )}
         {!isError && movies.length > 0 && (
           <>
-            <MovieGrid movies={movies} onSelect={handleSelectMovie} />
             {totalPages > 1 && (
               <nav aria-label="Movie results pages">
                 <ReactPaginate
@@ -100,6 +99,7 @@ export default function App() {
                 />
               </nav>
             )}
+            <MovieGrid movies={movies} onSelect={handleSelectMovie} />
           </>
         )}
       </main>
