@@ -57,7 +57,7 @@ export default function App() {
       <SearchBar onSubmit={handleSearch} />
       <Toaster position="top-right" />
       <main className={css.content} aria-busy={isFetching}>
-        {isFetching && <Loader />}
+        {isFetching && movies.length === 0 && <Loader />}
         {isError && (
           <>
             <ErrorMessage />
