@@ -15,6 +15,8 @@ npm run dev
 TMDB_TOKEN=your_tmdb_read_access_token_here
 ```
 
+Для локальної перевірки прямого запиту до TMDB можна задати `VITE_TMDB_TOKEN` у `.env.development.local`. Значення змінних `VITE_` доступні браузеру, тому для публічного деплою використовуйте серверну змінну `TMDB_TOKEN`.
+
 ## Можливості
 
 - Пошук фільмів і перемикання сторінок результатів через React Paginate.
@@ -26,7 +28,7 @@ TMDB_TOKEN=your_tmdb_read_access_token_here
 
 Пагінація з’являється лише для результатів із більш ніж однією сторінкою. Враховано обмеження TMDB: доступні сторінки від 1 до 500.
 
-`QueryClientProvider` налаштовано в `src/main.tsx`, `useQuery` використано в `App`. Сервіс у `src/services/movieService.ts` надсилає запити через axios до `/api/movies`. Функція в `api/movies.ts` звертається до TMDB, а токен зберігається на сервері. Спільний тип `Movie` міститься в `src/types/movie.ts`.
+`QueryClientProvider` налаштовано в `src/main.tsx`, `useQuery` використано в `App`. Сервіс у `src/services/movieService.ts` надсилає запит через axios напряму до TMDB із заголовком `Authorization`, якщо задано `VITE_TMDB_TOKEN`. За відсутності цієї змінної сервіс звертається до `/api/movies`, а функція в `api/movies.ts` додає серверний токен до запиту в TMDB. Спільний тип `Movie` міститься в `src/types/movie.ts`.
 
 ## Перевірки
 

@@ -19,11 +19,17 @@ export const fetchMovies = async ({
   page,
   signal,
 }: FetchMoviesParams): Promise<MoviesHttpResponse> => {
-  const response = await axios.get<MoviesHttpResponse>('/api/movies', {
+  const token = import.meta.env.VITE_TMDB_TOKEN?.trim();
+  const url = token
+    ? 'https://api.themoviedb.org/3/search/movie'
+    : '/api/movies';
+
+  const response = await axios.get<MoviesHttpResponse>(url, {
     params: {
       query,
       page,
     },
+    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     signal,
     timeout: 10_000,
   });
